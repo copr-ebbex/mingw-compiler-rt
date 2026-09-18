@@ -21,8 +21,8 @@
 %global mingw_build_ucrtarm64 1
 
 Name:           mingw-compiler-rt
-Version:        22.1.8
-Release:        2%{?dist}
+Version:        23.1.0
+Release:        1%{?dist}
 Summary:        MinGW cross-compiled LLVM compiler runtime
 
 License:        Apache-2.0 WITH LLVM-exception OR NCSA
@@ -251,7 +251,7 @@ for target in %{rt_targets}; do
   # print a directory that does not exist yet, and this package is what
   # creates it.  Reassemble the same path from the resource directory and the
   # normalised target triple instead.  clang reports the resource dir
-  # relative to its own location (/usr/bin/../lib/clang/22), so canonicalise
+  # relative to its own location (/usr/bin/../lib/clang/<major>), so canonicalise
   # it before comparing.
   resourcedir=$(readlink -m "$($target-clang -print-resource-dir)")
   triple=$($target-clang -print-target-triple)
@@ -369,6 +369,10 @@ done
 
 
 %changelog
+* Sat Sep 19 2026 Erik Berg <fedora@slipsprogrammor.no> - 23.1.0-1
+- Update to 23.1.0: Fedora's clang moved to 23, and the builtins must sit
+  in the resource directory of the chroot's clang major
+
 * Mon Aug 24 2026 Erik Berg <fedora@slipsprogrammor.no> - 22.1.8-2
 - Add the win32 and win64 builtins for the mingw32-clang and mingw64-clang
   supplement drivers, installed per normalised triple; the win64 archive is
